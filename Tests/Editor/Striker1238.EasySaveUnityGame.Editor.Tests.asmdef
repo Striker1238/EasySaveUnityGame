@@ -1,0 +1,14 @@
+{
+    "name": "Striker1238.EasySaveUnityGame.Editor.Tests",
+    "references": [
+        "Striker1238.EasySaveUnityGame.Editor",
+        "Striker1238.EasySaveUnityGame"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}

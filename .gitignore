@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vs/
+.idea/
+*.user
+*.userprefs
+*.suo
+*.csproj
+*.sln
+
+# Packed package output (npm pack / upm pack)
+*.tgz

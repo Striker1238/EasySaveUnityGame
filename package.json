@@ -1,0 +1,11 @@
+{
+  "name": "com.striker1238.easysaveunitygame",
+  "displayName": "EasySaveUnityGame",
+  "version": "0.1.0",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  },
+  "changelogUrl": "https://github.com/Striker1238/EasySaveUnityGame/blob/main/CHANGELOG.md",
+  "documentationUrl": "https://github.com/Striker1238/EasySaveUnityGame/blob/main/Documentation/EasySaveUnityGame.md",
+  "licensesUrl": "https://github.com/Striker1238/EasySaveUnityGame/blob/main/LICENSE.md"
+}
