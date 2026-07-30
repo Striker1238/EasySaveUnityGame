@@ -1,6 +1,15 @@
 # EasySaveUnityGame
 
-Система сохранений для Unity: регистрируете объект в `SaveManager`, а он сам собирает и восстанавливает состояние через сменные хранилище/сериализатор.
+Пакет сохранений для Unity. Избавляет от ручного кода сериализации: объект реализует `ISaveable`, регистрируется в `SaveManager`, а дальше система сама собирает состояние всех зарегистрированных объектов в один сейв и восстанавливает его при загрузке.
+
+Что позволяет сделать:
+
+- Сохранять и загружать состояние игры одним вызовом — `SaveManager.SaveAsync()` / `LoadAsync()`.
+- Хранить сейв в файле (`FileSaveStorage` — атомарная запись и откат на резервную копию) или в `PlayerPrefs` (`PlayerPrefsSaveStorage`, в том числе для WebGL).
+- Менять формат сериализации; по умолчанию JSON (`JsonSaveSerializer` на Newtonsoft.Json).
+- Задавать версию формата, имя файла и правила автосохранения через ScriptableObject `ESUGSystemSettings`.
+- Автосохраняться при уходе игры в фон и при выходе — компонент `ESUGSystemBootstrap`.
+- Подписываться на события сохранения, загрузки и их ошибок.
 
 ## Установка
 
@@ -10,37 +19,25 @@ Window → Package Manager → `+` → **Install package from git URL...**
 https://github.com/Striker1238/EasySaveUnityGame.git
 ```
 
-Чтобы тесты пакета были видны в Test Runner вашего проекта, добавьте в `Packages/manifest.json`:
+Требуется Unity 6000.x. Зависимость Newtonsoft.Json (`com.unity.nuget.newtonsoft-json`) подтягивается автоматически.
+
+Чтобы тесты пакета были видны в Test Runner проекта, добавьте в `Packages/manifest.json`:
 
 ```json
 "testables": ["com.striker1238.easysaveunitygame"]
 ```
 
-Подробности — в [Documentation/EasySaveUnityGame.md](Documentation/EasySaveUnityGame.md).
+## Документация
 
-## Использование
+```
+.
+├── README.md                    — этот файл: обзор и установка
+├── Documentation/
+│   └── EasySaveUnityGame.md     — руководство: настройки, инициализация, пример ISaveable,
+│                                  требования, известные ограничения
+├── CHANGELOG.md                 — история версий
+├── LICENSE.md                   — лицензия MIT
+└── Third Party Notices.md       — сторонние компоненты и их лицензии
+```
 
-Для сохранения настроек в вашем классе нужно создать структуру/класс с сохраняемыми данными, например: 
-public class Character : MonoBehaviour, ISaveable
-{
-    private int _health;
-    private int _level;
-    private float _stamina;
-
-    [Serializable]
-    private struct State { public int Health; public int Level; public float Stamina; }
-
-    public object CaptureState() => new State { Health = _health, Level = _level, Stamina = _stamina };
-
-    public void RestoreState(object state)
-    {
-        var s = (State)state;
-        _health = s.Health; _level = s.Level; _stamina = s.Stamina;
-    }
-}
-
-В данном примере у персонажа будет сохранены поля _health, _level, _stamina, что видно в структуре State
-[Serializable]
-private struct State { public int Health; public int Level; public float Stamina; }
-Обратите внимание на использование [Serializeble], поскольку данная обертка нужна для сериализации структуры/класса.
-Далее в методе CapturaState, который возвращает сохраняемый объект, создается состояние new State {...}
+Начните с [Documentation/EasySaveUnityGame.md](Documentation/EasySaveUnityGame.md) — там пример сохраняемого класса и разбор ограничений.

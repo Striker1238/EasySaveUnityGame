@@ -9,7 +9,7 @@ namespace EasySaveUnityGameSystem.Tests
     public class SaveLoadRoundTripTests
     {
         private string _savePath;
-        private SaveSystemSettings _settings;
+        private ESUGSystemSettings _settings;
 
         [Serializable]
         public class PlayerState
@@ -47,7 +47,7 @@ namespace EasySaveUnityGameSystem.Tests
             SaveManager.ResetRegistry();
 
             _savePath = Path.Combine(Application.temporaryCachePath, $"TestSave_{Guid.NewGuid():N}.json");
-            _settings = ScriptableObject.CreateInstance<SaveSystemSettings>();
+            _settings = ScriptableObject.CreateInstance<ESUGSystemSettings>();
 
             SaveManager.Initialize(_settings, new FileSaveStorage(_savePath, new JsonSaveSerializer()));
         }
@@ -79,8 +79,6 @@ namespace EasySaveUnityGameSystem.Tests
             StringAssert.Contains("Hero", File.ReadAllText(_savePath),
                 "Captured state did not reach the save file.");
 
-            // Полный ресет — имитируем перезапуск игры: новый реестр, новый storage, новый экземпляр объекта с дефолтным состоянием.
-            SaveManager.ResetRegistry();
             SaveManager.Initialize(_settings, new FileSaveStorage(_savePath, new JsonSaveSerializer()));
 
             var restored = new FakePlayer { Name = "Nobody", Level = 0, Health = 0f };

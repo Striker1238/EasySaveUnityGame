@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace EasySaveUnityGameSystem
 {
-    [CreateAssetMenu(fileName = "SaveSystemSettings", menuName = "SaveSystem/Settings")]
-    public class SaveSystemSettings : ScriptableObject
+    [CreateAssetMenu(fileName = "ESUGSettings", menuName = "ESUGSystem/Settings")]
+    public class ESUGSystemSettings : ScriptableObject
     {
         [SerializeField, Min(1)] private int version = 1;
         [SerializeField] private string saveFileName = "GameSave.json";

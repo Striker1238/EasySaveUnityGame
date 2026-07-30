@@ -2,11 +2,11 @@ using UnityEngine;
 
 namespace EasySaveUnityGameSystem
 {
-    public class SaveSystemBootstrap : MonoBehaviour
+    public class ESUGSystemBootstrap : MonoBehaviour
     {
-        [SerializeField] private SaveSystemSettings settings;
+        [SerializeField] private ESUGSystemSettings settings;
 
-        private static SaveSystemBootstrap _instance;
+        private static ESUGSystemBootstrap _instance;
 
         private void Awake()
         {
@@ -20,7 +20,7 @@ namespace EasySaveUnityGameSystem
 
             if (settings == null)
             {
-                Debug.LogError("[SaveSystemBootstrap]: settings asset is not assigned.", this);
+                Debug.LogError("[ESUGSystemBootstrap]: settings asset is not assigned.", this);
                 return;
             }
 

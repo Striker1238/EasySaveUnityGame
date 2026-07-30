@@ -32,8 +32,7 @@ namespace EasySaveUnityGameSystem
             {
                 Directory.CreateDirectory(directory);
             }
-
-
+            
             try
             {
                 await File.WriteAllTextAsync(_tempFilePath, data);

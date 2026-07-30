@@ -4,18 +4,19 @@ using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
 using UnityEngine;
-
+//TODO: 
+// Сохранение в облако
 namespace EasySaveUnityGameSystem
 {
     public static class SaveManager
     {
         private static Dictionary<string, ISaveable> _registry = new();
         private static ISaveStorage _saveStorage;
-        private static SaveSystemSettings _settings;
+        private static ESUGSystemSettings _settings;
 
         public static bool IsInitialized => _saveStorage != null;
 
-        public static void Initialize(SaveSystemSettings settings, ISaveStorage storage = null)
+        public static void Initialize(ESUGSystemSettings settings, ISaveStorage storage = null)
         {
             if (settings == null)
                 throw new ArgumentNullException(nameof(settings));
@@ -70,10 +71,7 @@ namespace EasySaveUnityGameSystem
             OnSaveFailed = null;
             OnLoadFailed = null;
         }
-
-        /// <summary>
-        /// Saves the current game state asynchronously.
-        /// </summary>
+        
         public static async Task SaveAsync()
         {
             EnsureInitialized();
@@ -114,9 +112,6 @@ namespace EasySaveUnityGameSystem
             OnSaveCompleted?.Invoke();
         }
 
-        /// <summary>
-        /// Загружает сохраненные данные игры асинхронно.
-        /// </summary>
         public static async Task LoadAsync()
         {
             EnsureInitialized();
@@ -179,16 +174,11 @@ namespace EasySaveUnityGameSystem
             OnLoadCompleted?.Invoke();
         }
 
-        /// <summary>
-        /// Удалеяет сохраненные данные игры асинхронно.
-        /// </summary>
         public static Task DeleteAsync()
         {
             EnsureInitialized();
             return _saveStorage.Delete();
         }
-
-
 
         private static void EnsureInitialized()
         {

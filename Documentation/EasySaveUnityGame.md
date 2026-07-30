@@ -1,6 +1,6 @@
 # О пакете EasySaveUnityGame
 
-EasySaveUnityGame — система сохранений для Unity: объекты сцены регистрируются в едином реестре, а сохранение/загрузка их состояния выполняется через сменные реализации хранилища (файл, PlayerPrefs) и сериализации (JSON).
+EasySaveUnityGame - система сохранений для Unity: объекты сцены регистрируются в едином реестре, а сохранение/загрузка их состояния выполняется через сменные реализации хранилища (файл, PlayerPrefs) и сериализации (JSON).
 
 # Установка
 
@@ -12,9 +12,9 @@ Window → Package Manager → `+` → **Install package from git URL...**
 https://github.com/Striker1238/EasySaveUnityGame.git
 ```
 
-## Тесты пакета
+## Тесты ESUG пакета
 
-Package Manager по умолчанию скрывает тесты пакетов, установленных не как embedded (в т.ч. через git URL). Чтобы `Tests/Editor` и `Tests/Runtime` появились в Test Runner вашего проекта, добавьте пакет в `testables` в `Packages/manifest.json`:
+Package Manager по умолчанию скрывает тесты пакетов, установленных не как embedded. Чтобы `Tests/Editor` и `Tests/Runtime` появились в Test Runner вашего проекта, добавьте пакет в `testables` в `Packages/manifest.json`:
 
 ```json
 "testables": ["com.striker1238.easysaveunitygame"]
@@ -28,7 +28,7 @@ Package Manager по умолчанию скрывает тесты пакето
 
 ## 2. Инициализация
 
-Повесьте `SaveSystemBootstrap` на объект в первой сцене, назначьте ему ассет настроек. Он сам инициализирует `SaveManager` и сохранит игру при сворачивании (`OnApplicationPause`) и выходе (`OnApplicationQuit`).
+Повесьте `SaveSystemBootstrap` на объект в первой сцене или создайте через **CreateObject → ESUGSystem → ESUGSystem Bootstrap**, далее назначьте ему ассет настроек. Он сам инициализирует `SaveManager` и сохранит игру при сворачивании (`OnApplicationPause`) и выходе (`OnApplicationQuit`).
 
 ## 3. Сохраняемый объект
 
@@ -73,20 +73,10 @@ async void Load() => await SaveManager.LoadAsync();
 ## Требования
 
 - Unity 6000.x
-- Newtonsoft.Json (`com.unity.nuget.newtonsoft-json`) — подключается автоматически как зависимость пакета
+- Newtonsoft.Json (`com.unity.nuget.newtonsoft-json`) - подключается автоматически как зависимость пакета
 
 ## Известные ограничения
 
-- `XmlSaveSerializer` не поддерживается: `System.Xml.Serialization.XmlSerializer` не сериализует `Dictionary<string, object>`. Используйте `JsonSaveSerializer`.
+- `XmlSaveSerializer` временно не поддерживается: `System.Xml.Serialization.XmlSerializer` не сериализует `Dictionary<string, object>`. Используйте `JsonSaveSerializer`.
 - Формат сохранения версионируется (`SaveData.Version`), но автоматических миграций между версиями пока нет — при несовпадении версий загрузка либо выполняется как есть (более старая версия), либо отклоняется (более новая версия сейва, чем поддерживает игра).
 - На WebGL для `FileSaveStorage` требуется синхронизация виртуальной ФС (`FS.syncfs`) — используйте `PlayerPrefsSaveStorage` вместо файлового хранилища.
-
-## Содержимое пакета
-
-| Папка | Описание |
-|---|---|
-| `Runtime/Core` | `ISaveable`, `SaveManager`, `SaveData`, `SaveSystemBootstrap` |
-| `Runtime/Storage` | `ISaveStorage`, `FileSaveStorage`, `PlayerPrefsSaveStorage` |
-| `Runtime/Serialization` | `ISaveSerializer`, `JsonSaveSerializer`, `XmlSaveSerializer` |
-| `Runtime/Settings` | `SaveSystemSettings` |
-| `Tests/Editor` | Интеграционный тест сохранения/загрузки |
